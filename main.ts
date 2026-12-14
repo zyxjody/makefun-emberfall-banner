@@ -1,4 +1,7 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
+// Emberfall Banner — a turn-based tactics game: four heroes cross a bridge against the Ash
+// Warden's host on an 11x8 grid, with terrain cover, combat previews, cooldown abilities,
+// an enemy AI that hunts the wounded, reinforcements, and three difficulties.
+// Entrypoint (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
 // screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
