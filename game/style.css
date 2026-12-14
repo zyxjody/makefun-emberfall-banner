@@ -1,0 +1,106 @@
+/* Emberfall Banner — ash, ember and parchment. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: #f0e7d6;
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(900px 420px at 18% -8%, rgba(224, 120, 64, .28), transparent 60%),
+    radial-gradient(700px 500px at 95% 110%, rgba(90, 50, 30, .35), transparent 60%),
+    linear-gradient(160deg, #211a16, #171310 55%, #100d0b);
+}
+button, select {
+  font: inherit; color: #f5ecd9; background: #3a2c20; border: 1px solid #8a6a42;
+  border-radius: 8px; padding: 7px 13px; cursor: pointer;
+}
+button:hover:not(:disabled), select:hover { background: #4c3826; }
+button:disabled { opacity: .42; cursor: default; }
+
+#topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 10px 22px 8px; max-width: 1280px; margin: 0 auto;
+}
+#brand { display: flex; align-items: center; gap: 14px; }
+#banner-mark {
+  width: 34px; height: 46px; flex: none;
+  background: linear-gradient(#e0483a, #a82c22);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  border-top: 4px solid #d9a441;
+}
+#brand h1 { margin: 0; font-size: 30px; letter-spacing: .04em; color: #ffe2ae; }
+#brand p { margin: 1px 0 0; font-size: 14px; color: #cbb894; font-style: italic; }
+#turn-banner {
+  font-size: 20px; font-weight: bold; color: #ffe28a; white-space: nowrap;
+  border: 1px solid #8a6a42; border-radius: 999px; padding: 8px 20px; background: rgba(58, 44, 32, .75);
+}
+#turn-banner.enemy { color: #ff9a8a; border-color: #a84a3a; }
+#top-actions { display: flex; align-items: center; gap: 9px; font-size: 14px; }
+
+main {
+  display: flex; gap: 18px; justify-content: center; align-items: flex-start;
+  max-width: 1280px; margin: 0 auto; padding: 4px 22px 18px;
+}
+#board-wrap { flex: none; }
+#board {
+  display: block; width: 688px; height: 500px; border: 3px solid #8a6a42; border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .6), inset 0 0 0 2px #241a12;
+  cursor: pointer; background: #2b2620;
+}
+#objective { width: 688px; margin-top: 9px; font-size: 15px; line-height: 1.35; color: #e6d6b8; }
+#objective b { color: #ff9a8a; }
+#turn-order { display: flex; gap: 6px; margin-top: 8px; width: 688px; flex-wrap: wrap; }
+.chip {
+  font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid #6a543a;
+  background: rgba(40, 31, 24, .85); color: #d8c8a8;
+}
+.chip.hero { border-color: #4a7aa8; }
+.chip.foe { border-color: #a84a3a; }
+.chip.spent { opacity: .42; text-decoration: line-through; }
+.chip.active { background: #6a4a22; color: #ffeec2; }
+
+#panel { width: 372px; flex: none; display: flex; flex-direction: column; gap: 11px; }
+#panel > div, #panel > button { border-radius: 12px; }
+#unit-card, #preview-card, #terrain-card, #log-card {
+  background: linear-gradient(165deg, rgba(62, 48, 34, .92), rgba(38, 29, 22, .94));
+  border: 1px solid #7a5f3d; padding: 13px 16px;
+}
+#unit-card h2 { margin: 0 0 4px; font-size: 24px; color: #ffe2ae; }
+#unit-card p, #preview-card p, #terrain-card p { margin: 0; font-size: 15px; line-height: 1.4; color: #e2d2b2; }
+#preview-card h3, #terrain-card h3, #log-card h3 {
+  margin: 0 0 5px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #d9a441;
+}
+#preview-text b { color: #ffb84a; }
+#preview-text .lethal { color: #ff7a5a; font-weight: bold; }
+#unit-stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.stat { background: rgba(0, 0, 0, .32); border: 1px solid #6a543a; border-radius: 7px; padding: 4px 9px; font-size: 14px; }
+.stat b { color: #ffe28a; }
+#unit-actions { display: flex; gap: 9px; }
+#ability-btn { flex: 1; background: #7a3a22; border-color: #d97848; font-weight: bold; }
+#ability-btn.armed { background: #b05228; box-shadow: 0 0 0 2px #ffb84a inset; }
+#end-turn-btn {
+  font-size: 21px; font-weight: bold; padding: 13px; color: #2a1c0e;
+  background: linear-gradient(#f2c96a, #d9a441); border: 1px solid #ffe2ae;
+}
+#end-turn-btn:hover:not(:disabled) { background: linear-gradient(#ffd97e, #e6b44e); }
+#log { margin: 0; padding-left: 18px; max-height: 84px; overflow: hidden; font-size: 14px; line-height: 1.45; color: #d8c8a8; }
+#log li:last-child { color: #ffeec2; }
+#keys { margin: 0; font-size: 12.5px; color: #a8946f; line-height: 1.5; }
+
+#overlay {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 7, 5, .62); z-index: 5;
+}
+#overlay[hidden] { display: none; }
+#overlay-card {
+  text-align: center; padding: 34px 54px; border-radius: 16px;
+  background: linear-gradient(165deg, #4c3826, #2b2016); border: 2px solid #d9a441;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .7);
+}
+#overlay-title { margin: 0; font-size: 44px; color: #ffe2ae; }
+#overlay-stars { margin: 6px 0; font-size: 34px; color: #f2c96a; letter-spacing: .2em; }
+#overlay-text { font-size: 17px; color: #e6d6b8; }
+#again-btn { font-size: 18px; font-weight: bold; padding: 11px 28px; background: #7a3a22; border-color: #d97848; }
+
+@media (max-width: 1180px) {
+  main { flex-wrap: wrap; }
+  #panel { width: 688px; }
+}

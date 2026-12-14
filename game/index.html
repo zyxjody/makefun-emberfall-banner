@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Banner — turn-based tactics</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M0 0h10v14L5 10 0 14z' fill='%23e0483a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <div id="banner-mark" aria-hidden="true"></div>
+    <div>
+      <h1>Emberfall Banner</h1>
+      <p>Four heroes. One bridge. The Ash Warden holds the far shrine.</p>
+    </div>
+  </div>
+  <div id="turn-banner">Turn 1 · Your move</div>
+  <div id="top-actions">
+    <label>Difficulty
+      <select id="difficulty">
+        <option value="story">Story</option>
+        <option value="normal" selected>Normal</option>
+        <option value="hard">Hard</option>
+      </select>
+    </label>
+    <button id="sound-btn" type="button">Sound on</button>
+    <button id="restart-btn" type="button">Restart</button>
+  </div>
+</header>
+
+<main>
+  <section id="board-wrap">
+    <canvas id="board" width="748" height="544" aria-label="Tactics board"></canvas>
+    <div id="objective">Objective: defeat every foe, including the <b>Ash Warden ★</b>. Forest and hills protect you — check the preview before you strike.</div>
+    <div id="turn-order" aria-label="Turn order"></div>
+  </section>
+
+  <aside id="panel">
+    <div id="unit-card">
+      <h2 id="unit-name">Choose a hero</h2>
+      <p id="unit-blurb">Click a blue-ringed hero (or press Tab). Blue tiles are movement, red frames are foes in range.</p>
+      <div id="unit-stats"></div>
+      <div id="unit-actions">
+        <button id="ability-btn" type="button" disabled>Ability</button>
+        <button id="wait-btn" type="button" disabled>Wait</button>
+      </div>
+    </div>
+
+    <div id="preview-card">
+      <h3>Combat preview</h3>
+      <p id="preview-text">Hover a foe in range to see damage, hit chance and the counterattack.</p>
+    </div>
+
+    <button id="end-turn-btn" type="button">End turn ⏎</button>
+
+    <div id="terrain-card">
+      <h3>Terrain</h3>
+      <p id="terrain-text">Hover a tile. Ember pine: +2 DEF, +15 dodge · Cinder hill: +1 damage · Wayshrine: heals heroes.</p>
+    </div>
+
+    <div id="log-card">
+      <h3>Battle log</h3>
+      <ol id="log"></ol>
+    </div>
+    <p id="keys">Mouse: select · move · attack &nbsp;|&nbsp; Tab next hero · Arrows + Enter · E end turn · Esc cancel · R restart</p>
+  </aside>
+</main>
+
+<div id="overlay" hidden>
+  <div id="overlay-card">
+    <h2 id="overlay-title">Victory</h2>
+    <p id="overlay-stars">★★★</p>
+    <p id="overlay-text"></p>
+    <button id="again-btn" type="button">Play again</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
